@@ -58,3 +58,7 @@ This catalog is a discovery and triage register for Arabian AI Foundry. A listin
 - [Kaggle Notebooks documentation](https://www.kaggle.com/docs/notebooks)
 - [Kaggle Models documentation](https://www.kaggle.com/docs/models)
 - [Unsloth Kaggle notebooks](https://unsloth.ai/docs/get-started/unsloth-notebooks)
+
+## Validation note
+
+Catalog JSON is covered by `backend/tests/test_research_catalog.py`. The test suite is pending a GitHub Actions run on the latest PR head; historical workflow results are not substituted for that run.
