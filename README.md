@@ -1,70 +1,79 @@
 # Arabian AI Foundry
 
-**An Arabic-first, reproducible engineering workspace for the full lifecycle of language models.**
+**Arabic-first, evidence-driven workspace for the full LLM engineering lifecycle.**
 
-> Status: early scaffold (v0.1.0-dev). This repository is an independent platform implementation; it does not redistribute the notebooks from The Open LLM Toolbox.
+The platform is under active development. This branch provides a FastAPI foundation, research catalog, and PostgreSQL-backed metadata registries; it is not a production-ready model training platform.
 
-## Product scope
+## Current implementation
+- FastAPI health, database-readiness, lifecycle catalog, and read-only dataset/model registry endpoints.
+- SQLAlchemy 2.x relational models and Alembic initial PostgreSQL migration.
+- Dataset and model version metadata, provenance URLs, SHA-256 references, license and privacy review states, artifact metadata, and audit-event schema.
+- Automated backend test workflow and Arabic NLP research catalog.
 
-The platform is organized around eight lifecycle stages:
+## Supabase database connection
 
-1. Data preparation and governance
-2. Pre-training and scaling
-3. Supervised fine-tuning and parameter-efficient fine-tuning
-4. Alignment and reinforcement learning
-5. Evaluation and benchmarking
-6. Compression and quantization
-7. Model serving
-8. Local and edge deployment
+A dedicated Supabase project has been provisioned for Arabian AI Foundry. The initial
+registry schema was applied and verified there. The database password is not stored
+in this repository or exposed in application responses.
 
-The first increment provides a documented architecture, a typed stage catalog, a FastAPI service skeleton, and automated backend tests. Training execution, model registry persistence, authentication, and GPU orchestration are not yet implemented.
+1. In Supabase, open **Project Settings → Database → Connection string → Session pooler**.
+2. Copy the URI into a local, untracked `backend/.env` file or a deployment secret named `DATABASE_URL`.
+3. Never commit `.env`, database passwords, service-role keys, or connection strings.
+4. The application accepts `postgresql://` and normalizes it to the installed psycopg 3 driver.
 
-## Repository layout
-
-- `backend/`: FastAPI application and tests
-- `frontend/`: reserved for the Next.js Arabic/English workspace
-- `infra/`: local development services
-- `docs/`: architecture, roadmap, provenance, and licensing notes
-- `catalog/`: platform-owned lifecycle metadata (not copied notebook content)
-
-## Quick start (backend)
+Example local setup:
 
 ```bash
 cd backend
-python -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+python -m pip install -r requirements-dev.txt
+cp .env.example .env
+# Edit .env locally and insert the Session Pooler URI from Supabase.
+set -a && . ./.env && set +a
+alembic heads
+alembic current
 ```
 
-Open `http://127.0.0.1:8000/docs`.
+Because the initial schema was already applied through Supabase, follow
+[the safe Alembic baseline procedure](backend/migrations/README.md) and use
+`alembic stamp 0001_registry_initial` only after independently confirming the
+existing schema matches. Do not run `alembic upgrade head` on this populated
+project before stamping.
 
-Run tests:
+## Local PostgreSQL quick start
+
+For a new local database only:
 
 ```bash
+docker compose up -d postgres
 cd backend
-pip install -r requirements-dev.txt
-pytest -q
+python -m pip install -r requirements-dev.txt
+export DATABASE_URL='postgresql+psycopg://foundry:local-development-only@localhost:5432/foundry'
+alembic upgrade head
+alembic current
+python -m uvicorn app.main:app --reload
 ```
 
-## API
+The local Compose password is for development only. Set a strong secret outside source control in any shared environment.
 
-- `GET /health`
-- `GET /api/v1/stages`
-- `GET /api/v1/stages/{stage_id}`
+## Health checks
+- `GET /health`: process liveness.
+- `GET /health/ready`: database readiness; returns HTTP 503 without exposing connection details when PostgreSQL is unavailable.
 
-## Engineering principles
+## Registry API
+- `GET /api/v1/registry/datasets`
+- `GET /api/v1/registry/datasets/{dataset_id}/versions`
+- `GET /api/v1/registry/models`
+- `GET /api/v1/registry/models/{model_id}/versions`
 
-- Evidence-first: distinguish implemented, tested, planned, and unknown.
-- Human approval before merge, public release, paid infrastructure, or external model execution.
-- Reproducible runs with immutable dataset/model references and recorded environment metadata.
-- Arabic-first UX, with RTL support and English technical terminology.
-- No claim of model quality, safety, or benchmark performance without reproducible evidence.
+These endpoints are read-only. Write operations remain disabled until authentication, authorization/RBAC, request validation, and audit enforcement are implemented.
 
-## Source relationship and licensing
+## Safety and provenance
+- Unknown licenses default to `unknown`; dataset ingestion defaults to `blocked`.
+- PII and consent reviews default to `pending`.
+- Database rows store metadata and object references, not dataset payloads or model weights.
+- Catalog entries are research leads, not permission to download, train, redistribute, or commercially use the resources.
 
-The initial research reference is [The Open LLM Toolbox](https://github.com/tuwaiq-academy-research/the-open-llm-toolbox). The uploaded archive was inventoried; no clear top-level license file was found in that archive. Therefore its notebooks, assets, and authored content are not copied here. See [LICENSING.md](docs/LICENSING.md) and [PROVENANCE.md](docs/PROVENANCE.md).
+## Tests
+From `backend/` run `python -m pip install -r requirements-dev.txt` then `python -m pytest -q`.
 
-## Current status
-
-See [ROADMAP.md](docs/ROADMAP.md) and [ARCHITECTURE.md](docs/ARCHITECTURE.md). This scaffold is not a production-ready training platform.
+See [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md), [licensing](docs/LICENSING.md), [provenance](docs/PROVENANCE.md), and [research intake policy](docs/research-selection-policy.md).

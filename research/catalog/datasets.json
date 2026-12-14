@@ -1,0 +1,142 @@
+[
+  {
+    "id": "kaggle-sanad-arabic-news",
+    "name": "SANAD Arabic News Articles",
+    "source": "Kaggle",
+    "url": "https://www.kaggle.com/datasets/haithemhermessi/sanad-dataset",
+    "tasks": [
+      "text-classification",
+      "news-topic-classification",
+      "embeddings"
+    ],
+    "language": "Arabic",
+    "reported_scale": "190k+ articles; Kaggle page also describes a 45,500-article Khaleej subset",
+    "license_status": "needs_verification",
+    "ingestion_status": "candidate",
+    "risks": [
+      "Confirm exact downloadable release and scope",
+      "Verify original publisher/source permissions",
+      "Check class balance, duplicate leakage and train/test split"
+    ],
+    "priority": "P1"
+  },
+  {
+    "id": "kaggle-arabic-conversation-askfm",
+    "name": "Arabic Conversational Dataset",
+    "source": "Kaggle",
+    "url": "https://www.kaggle.com/ahmedkaramdev/arabic-conversational-dataset",
+    "tasks": [
+      "question-answering",
+      "conversational-modeling"
+    ],
+    "language": "Arabic",
+    "reported_scale": "230k+ question-answer pairs",
+    "license_status": "unknown_blocked",
+    "ingestion_status": "blocked",
+    "risks": [
+      "Kaggle lists license as Unknown",
+      "Ask.fm provenance and platform terms require review",
+      "Privacy and personal-data screening"
+    ],
+    "priority": "blocked"
+  },
+  {
+    "id": "kaggle-moroccan-dialect-sentiment",
+    "name": "Sentiment Analysis on Moroccan Arabic Dialect",
+    "source": "Kaggle Competition",
+    "url": "https://www.kaggle.com/competitions/sentiment-analysis-on-moroccan-arabic-dialect",
+    "tasks": [
+      "sentiment-analysis",
+      "dialect-robustness"
+    ],
+    "language": "Moroccan Arabic",
+    "reported_scale": "1,920 train / 240 test; binary positive-negative labels",
+    "license_status": "competition_rules_and_data_terms_to_review",
+    "ingestion_status": "candidate",
+    "risks": [
+      "Small sample size",
+      "Dialect coverage is Moroccan, not pan-Arabic",
+      "Review competition rules and original source rights"
+    ],
+    "priority": "P2"
+  },
+  {
+    "id": "kaggle-330k-arabic-sentiment",
+    "name": "330K Arabic Sentiment Reviews Dataset",
+    "source": "Kaggle creator profile reference",
+    "url": "https://www.kaggle.com/abdallaellaithy",
+    "tasks": [
+      "sentiment-analysis",
+      "text-classification"
+    ],
+    "language": "Arabic",
+    "reported_scale": "Creator profile advertises 330K reviews; exact dataset page not resolved in this review",
+    "license_status": "needs_exact_dataset_page",
+    "ingestion_status": "candidate_pending_resolution",
+    "risks": [
+      "Resolve exact dataset URL",
+      "Verify license and original review sources",
+      "Inspect annotation method and class distribution"
+    ],
+    "priority": "P1"
+  },
+  {
+    "id": "hf-star-templates",
+    "name": "STAR Arabic Instruction Templates",
+    "source": "Hugging Face",
+    "url": "https://huggingface.co/datasets/KFUPM-JRCAI/star-dataset-templates",
+    "tasks": [
+      "instruction-tuning",
+      "prompt-template-evaluation",
+      "multi-task-nlp"
+    ],
+    "language": "Arabic",
+    "reported_scale": "355 templates; 27 tasks; 87 source datasets",
+    "license_status": "review_dataset_card_before_use",
+    "ingestion_status": "reference_candidate",
+    "risks": [
+      "Review dataset card and upstream dataset rights"
+    ],
+    "priority": "P1"
+  },
+  {
+    "id": "hf-star-instructions",
+    "name": "STAR Arabic Instructions",
+    "source": "Hugging Face",
+    "url": "https://huggingface.co/datasets/KFUPM-JRCAI/star-dataset-instructions",
+    "tasks": [
+      "instruction-tuning",
+      "evaluation"
+    ],
+    "language": "Arabic",
+    "reported_scale": "46,263,378 rows; 31.9 GB",
+    "license_status": "review_dataset_card_before_use",
+    "ingestion_status": "reference_only_large",
+    "risks": [
+      "Large download and compute footprint",
+      "Review source dataset terms and splits"
+    ],
+    "priority": "P2"
+  },
+  {
+    "id": "hf-cidar-arabic-llm",
+    "name": "CIDAR curated Arabic instruction data / ALLaM adapters",
+    "source": "Hugging Face",
+    "url": "https://huggingface.co/ManarAlrabie/arabic-llm-curated-500k",
+    "tasks": [
+      "instruction-tuning",
+      "peft",
+      "qlora"
+    ],
+    "language": "Arabic",
+    "reported_scale": "500K curated instruction examples; adapter for ALLaM-7B-Instruct-preview",
+    "license_status": "ALLaM license shown; inspect adapter and dataset card",
+    "ingestion_status": "reference_only",
+    "risks": [
+      "Base model license applies",
+      "Verify adapter and dataset provenance",
+      "Do not redistribute weights without rights review"
+    ],
+    "priority": "P2"
+  }
+]
