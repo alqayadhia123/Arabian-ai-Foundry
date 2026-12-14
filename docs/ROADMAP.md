@@ -1,20 +1,24 @@
 # Roadmap
 
-## Foundation — v0.1 (current PR)
-- [x] Create repository baseline and document scope.
-- [x] Add read-only eight-stage API catalog.
-- [x] Add backend tests and CI workflow.
-- [ ] Verify CI on GitHub Actions.
-- [ ] Review and approve initial pull request.
+## Foundation — v0.1
+- [x] Repository baseline, lifecycle catalog, research catalog, and provenance policy.
+- [x] FastAPI health and lifecycle endpoints.
+- [x] Backend test workflow.
+- [x] PostgreSQL registry models for datasets, dataset versions, models, model versions, artifacts, license reviews, and audit events.
+- [x] Initial Alembic migration and read-only registry endpoints.
+- [ ] Verify GitHub Actions on the latest registry commit.
+- [ ] Review and approve the open pull request.
 
-## v0.2 — Data and governance
-- Dataset registry and immutable dataset versions.
-- Provenance, license, consent, and PII review fields.
-- Safe upload limits, checksums, validation jobs, and audit events.
+## v0.2 — Data governance and secure writes
+- Authentication and RBAC before write endpoints.
+- Dataset intake workflow, file-size/type controls, checksum verification, and isolated validation.
+- Reviewer workflow for license, provenance, PII, consent, and intended use.
+- Immutable dataset versioning and auditable approval transitions.
 
 ## v0.3 — Experiments and model registry
 - Experiment/run schema and reproducible configuration snapshots.
-- Model artifacts, lineage, evaluation linkage, and approval gates.
+- Model artifact lineage, evaluation linkage, and approval gates.
+- Append-only audit enforcement and migration rollback tests.
 
 ## v0.4 — Training integrations
 - Adapter-based SFT/PEFT and pre-training job specifications.
@@ -25,7 +29,7 @@
 - Compression, serving, and local/edge deployment profiles.
 
 ## v1.0 — Collaborative platform
-- Next.js workspace, Arabic RTL/English LTR, authentication, RBAC, audit log, observability, and documented deployment.
+- Next.js workspace, Arabic RTL/English LTR, authentication, RBAC, observability, and documented deployment.
 
 ## Release gates
-No stage is marked complete until its implementation, tests, security review, and reproducibility evidence are recorded. No merge or production deployment is implied by this roadmap.
+No stage is marked complete until implementation, tests, security review, migration evidence, and reproducibility evidence are recorded. No merge or production deployment is implied by this roadmap.
