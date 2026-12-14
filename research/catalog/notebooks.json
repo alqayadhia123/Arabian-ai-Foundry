@@ -1,0 +1,67 @@
+[
+  {
+    "id": "kaggle-arabic-bert-classification",
+    "name": "BERT for Arabic texts classification",
+    "url": "https://www.kaggle.com/code/ahmedmoabbas/bert-for-arabic-texts-classification",
+    "tasks": [
+      "classification"
+    ],
+    "notebook_license": "Apache-2.0 as stated on Kaggle page",
+    "runtime_evidence": "Kaggle page reports 1m27s runtime; historical result only",
+    "reuse_status": "reference_only",
+    "notes": "Input dataset has independent rights."
+  },
+  {
+    "id": "kaggle-finetune-arabert-dialect",
+    "name": "Fine-tuning AraBERT (Arabic Dialect)",
+    "url": "https://www.kaggle.com/code/fadyelkbeer/fine-tuning-arabert-arabic-dialect",
+    "tasks": [
+      "fine-tuning",
+      "dialect-classification"
+    ],
+    "notebook_license": "Apache-2.0 as stated on Kaggle page",
+    "runtime_evidence": "Kaggle page reports historical successful P100 run; not revalidated",
+    "reuse_status": "reference_only",
+    "notes": "Private datasource shown; cannot assume data access or rights."
+  },
+  {
+    "id": "kaggle-arabic-dialect-identification",
+    "name": "Arabic Dialect Identification (NLP)",
+    "url": "https://www.kaggle.com/code/bechirbentekfa/arabic-dialect-identification-nlp",
+    "tasks": [
+      "dialect-identification"
+    ],
+    "notebook_license": "Apache-2.0 as stated on Kaggle page",
+    "runtime_evidence": "Kaggle page reports 14s runtime; not revalidated",
+    "reuse_status": "reference_only",
+    "notes": "MADAR dataset rights and exact version require separate review."
+  },
+  {
+    "id": "kaggle-sanad-classification",
+    "name": "Arabic Text Categorization using SANAD",
+    "url": "https://www.kaggle.com/code/mo7amed3twan/arabic-text-categorization-98-acc-svc-logisticreg",
+    "tasks": [
+      "news-classification",
+      "classical-ml"
+    ],
+    "notebook_license": "Apache-2.0 as stated on Kaggle page",
+    "runtime_evidence": "Kaggle page reports historical successful run; not revalidated",
+    "reuse_status": "reference_only",
+    "notes": "Reported accuracy is author-reported and not a Foundry benchmark."
+  },
+  {
+    "id": "unsloth-kaggle-catalog",
+    "name": "Unsloth Kaggle notebooks",
+    "url": "https://unsloth.ai/docs/get-started/unsloth-notebooks",
+    "tasks": [
+      "sft",
+      "qlora",
+      "grpo",
+      "inference"
+    ],
+    "notebook_license": "Review repository/notebook license per artifact",
+    "runtime_evidence": "Official docs list Kaggle notebook tracks for multiple model families",
+    "reuse_status": "workflow_candidate",
+    "notes": "Pin notebook commit, model revision, environment and GPU type before reproducibility claims."
+  }
+]
